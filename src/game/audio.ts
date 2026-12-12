@@ -30,6 +30,7 @@ const melody = [0, 7, 12, 14, 15, 14, 12, 7, 10, 12, 15, 19, 17, 15, 12, 10]
 const roots = [0, -4, 3, -2]
 
 export class AudioDirector {
+  private previousSession?: string
   private ctx?: AudioContext
   private mix?: Record<Channel, GainNode>
   private pack?: Promise<ArrayBuffer | null>
@@ -50,8 +51,37 @@ export class AudioDirector {
     this.pack ??= fetch(asset('voice.pack')).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)
   }
 
+  // iPhone silent mode can mute the default session even while Web Audio runs.
+  private setPlayback(active: boolean) {
+    try {
+      const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession
+      if (!session) return
+      if (active && session.type !== 'playback') {
+        const previous = session.type
+        session.type = 'playback'
+        this.previousSession = previous
+      } else if (!active && this.previousSession !== undefined) {
+        if (session.type === 'playback') session.type = this.previousSession
+        this.previousSession = undefined
+      }
+    } catch {
+      // Session selection is optional. Keep the normal Web Audio path.
+    }
+  }
+
+  setVisible(visible: boolean) {
+    this.setPlayback(visible && !!this.ctx && this.audioEnabled)
+  }
+
+  private get audioEnabled() {
+    const { muted, effects, music, voice } = this.settings
+    return !muted && (effects || music || voice)
+  }
+
   unlock() {
-    if (!this.ctx && typeof AudioContext !== 'undefined') {
+    if (!this.audioEnabled || typeof AudioContext === 'undefined') return
+    this.setPlayback(!document.hidden)
+    if (!this.ctx) {
       try {
         const ctx = this.ctx = new AudioContext({ latencyHint: 'interactive' })
         const music = ctx.createGain()
@@ -66,6 +96,7 @@ export class AudioDirector {
         this.configure(this.settings)
       } catch {
         this.ctx = undefined
+        this.setPlayback(false)
       }
     }
     if (this.ctx && this.ctx.state !== 'running') void this.ctx.resume().catch(() => {})
@@ -74,6 +105,7 @@ export class AudioDirector {
 
   configure(settings: Settings) {
     this.settings = settings
+    if (!this.audioEnabled) this.setPlayback(false)
     if (!settings.voice || settings.muted) this.silenceCoach()
     if (!this.ctx || !this.mix) return
     const now = this.ctx.currentTime

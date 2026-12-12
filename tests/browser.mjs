@@ -34,6 +34,9 @@ if (origin.startsWith('file:')) {
   page.on('request', req => { if (/^https?:/.test(req.url())) errors.push('External request ' + req.url()) })
 }
 await page.addInitScript(() => {
+  if (!navigator.audioSession) {
+    Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' } })
+  }
   window.spoken = []
   const start = AudioBufferSourceNode.prototype.start
   AudioBufferSourceNode.prototype.start = function (...args) {
@@ -128,7 +131,10 @@ try {
   await snap('home')
   assert.equal(await page.locator('.sky').evaluate(img => img.naturalWidth > 0), true)
   assert.deepEqual(await records(), [])
+  const sessionType = () => page.evaluate(() => navigator.audioSession.type)
+  const initialSession = await sessionType()
   await click('How to play')
+  assert.equal(await sessionType(), 'playback')
   await snap('help')
   await click('Close')
   await click('Settings')
@@ -141,8 +147,10 @@ try {
   await click(option('Voice coach'))
   await click('Done')
   await click('Mute')
+  assert.equal(await sessionType(), initialSession)
   await snap('muted')
   await click('Unmute')
+  assert.equal(await sessionType(), 'playback')
   await click('Next course')
   await page.locator('.sky').evaluate(img => img.decode())
   await sleepFrame()

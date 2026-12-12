@@ -102,12 +102,16 @@ export function App() {
         setHistory(previous => refreshHistory(previous, stored))
       }
     }
+    const onVisibility = () => sound.setVisible(!document.hidden)
+    document.addEventListener('visibilitychange', onVisibility)
     const onFull = () => setFull(Boolean(document.fullscreenElement))
     const onKey = (e: KeyboardEvent) => menuKeys(e)
     document.addEventListener('fullscreenchange', onFull)
     document.addEventListener('keydown', onKey)
     window.addEventListener('storage', sync)
     return () => {
+      document.removeEventListener('visibilitychange', onVisibility)
+      sound.setVisible(false)
       document.removeEventListener('fullscreenchange', onFull)
       document.removeEventListener('keydown', onKey)
       window.removeEventListener('storage', sync)
