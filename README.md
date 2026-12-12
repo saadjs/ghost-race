@@ -7,6 +7,7 @@ After **GO**, alternate **A/D**, **←/→**, or the two on-screen buttons. Six 
 With Node.js 24+, run `npm ci` once.
 
 - `npm run dev` starts the game locally.
+- `npm run build:web` creates the production site in `dist/`.
 - `npm run build` creates `dist/ghost-race.html` for offline play.
 - `npm run deploy` builds and publishes the web game to [ghost-race.saad.sh](https://ghost-race.saad.sh) using the authenticated Cloudflare CLI (`cf`).
 
