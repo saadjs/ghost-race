@@ -10,3 +10,5 @@ dist/
 *.tsbuildinfo
 .DS_Store
 test-results/
+
+.cloudflare/
