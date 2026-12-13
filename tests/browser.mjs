@@ -51,6 +51,26 @@ const click = async name => {
   else await el.click()
 }
 const snap = async name => {
+  if (phone) {
+    const issues = await page.evaluate(() => {
+      const panel = document.querySelector('dialog[open]')
+      const root = panel || document.querySelector('.playback') || document
+      const controls = [...root.querySelectorAll('button, input[type=range]')]
+        .filter(el => el.getClientRects().length)
+      const problems = []
+      for (const el of controls) {
+        const { width, height, left, right, top, bottom } = el.getBoundingClientRect()
+        const label = el.ariaLabel || el.innerText || el.type
+        if (el.offsetWidth < 44 || el.offsetHeight < 44) problems.push([label, width, height])
+        // Long dialogs scroll vertically. The menu and track must fit without scrolling.
+        if (left < 0 || right > innerWidth || (!panel && (top < 0 || bottom > innerHeight))) {
+          problems.push([label, 'outside viewport'])
+        }
+      }
+      return problems
+    })
+    assert.deepEqual(issues, [], name + ': ' + JSON.stringify(issues))
+  }
   if (!process.env.SKIP_SHOTS) await page.screenshot({ path: folder + '/' + width + '-' + name + '.png' })
 }
 const read = selector => page.locator(selector).first().innerText()

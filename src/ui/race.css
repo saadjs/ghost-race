@@ -163,6 +163,7 @@
 }
 @media (max-height: 500px) and (min-aspect-ratio: 19/20) {
   .race-hud { font-size: 4.2vh }
+  .start-instructions { top: max(30.7%, calc(54px + 19vh)) }
   .race-progress { margin-top: 1.25vh }
   .comparison { font-size: 1.45em }
   .hint { font-size: 4.5vh }
@@ -176,7 +177,7 @@
   position: absolute;
   bottom: max(3.2vh, env(safe-area-inset-bottom));
   width: min(95vw, 124vh);
-  height: 14vh;
+  height: max(44px, 14vh);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -189,12 +190,12 @@
 .timeline { flex: 1 }
 .timeline-title { display: flex; justify-content: space-between; margin-bottom: .44em; text-transform: uppercase }
 .graph { height: 6.5vh; background-color: #151747; border: 2px solid #3d4175; position: relative }
-.graph input { display: block; position: absolute; margin: 0; inset: -8px; height: calc(100% + 16px); width: calc(100% + 16px); cursor: ew-resize; opacity: 0; touch-action: none }
+.graph input { display: block; position: absolute; margin: 0; inset: 50% -8px auto; transform: translateY(-50%); height: max(44px, 100% + 16px); width: calc(100% + 16px); cursor: ew-resize; opacity: 0; touch-action: none }
 .graph:has(input:focus-visible) { outline: 2px solid white; outline-offset: 6px }
 .cursor { position: absolute; width: 3px; height: 110%; top: -5%; background: white; transform: translateX(-50%); box-shadow: 0 0 9px #c9edff90 }
 .cursor::before { content: ''; position: absolute; left: -4px; width: 11px; background: white; height: 5px }
 .game .result-links { grid-template-columns: .87fr 1fr 1.12fr; gap: .27em }
-.game .result-links .secondary { font-size: 1.25em; gap: .25em; min-height: 2.52em }
+.game .result-links .secondary { font-size: 1.25em; gap: .25em; min-height: max(44px, 2.52em) }
 @media (max-width: 359px), (max-height: 370px) {
   .game .result-links .secondary { font-size: 1.12em }
   .game .result-links .icon { display: none }

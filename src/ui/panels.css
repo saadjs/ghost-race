@@ -38,7 +38,7 @@
 .panel h3, .option-name { font-size: 1.62em; letter-spacing: .015em }
 .panel p { color: #d5dbff; line-height: 1.43; font-size: .975em }
 .panel .action { --p: .115em; font-size: 2.2em; width: 100%; height: 1.9em; margin-top: .72em }
-.panel .secondary { --p: .13em; font-size: 1.55em; min-height: 2.12em; height: auto }
+.panel .secondary { --p: .13em; font-size: 1.55em; min-height: max(44px, 2.12em); height: auto }
 .panel .twins { margin-top: .85em; gap: .65em }
 .panel ol { list-style-type: none }
 .panel small { color: #bac4ed; font: 500 .89em/1.36 'Chakra Petch', sans-serif }
@@ -149,7 +149,7 @@ kbd:nth-of-type(even) { animation-delay: -.76s }
   .instructions .keys-demo { display: none }
   .instructions li { margin-top: .65em }
   .instructions h3 { margin-bottom: .02em }
-  .pause-panel, .results { width: 29em }
+  .pause-panel, .results { width: min(29em, 97vw) }
   .panel .action { margin-top: .49em; height: 1.64em; font-size: 2.02em }
   .results .panel-header h2 { font-size: 2.18em }
   .results .panel-header { margin: 0 0 .34em }
@@ -160,10 +160,17 @@ kbd:nth-of-type(even) { animation-delay: -.76s }
   .empty > .icon { font-size: 2em }
   .empty p { max-width: none }
 }
+@media (max-height: 320px) and (min-width: 500px) {
+  .results { width: min(43em, 97vw) }
+  .results .pane { display: grid; grid-template-columns: 1fr 1fr; gap: .6em 1em; align-items: center }
+  .results .panel-header, .results .storage-note { grid-column: 1 / -1 }
+  .results .stats, .results .action, .results .twins { margin: 0 }
+}
 .watch-run { display: grid; font-size: 1.35em; place-items: center; width: 1.75em; height: 1.75em; background: #262960; color: var(--cyan); border: 2px solid #515592 }
 .watch-run:hover { background: #364185; color: white }
 @media (max-width: 359px) {
-  .watch-run { width: 1.6em; height: 1.7em; margin-right: .12em }
+  .runs-list li { gap: .2em }
+  .race-this { padding-inline: .3em }
   .run-data small { font-size: .79em }
   .race-this { font-size: 1.17em }
   .history .pane { padding: 1em }

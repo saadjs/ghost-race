@@ -32,6 +32,8 @@ html, body, #root, main {
 main { position: relative; isolation: isolate }
 h1, h2, h3, p, ol, ul { margin: 0; padding: 0 }
 button {
+  min-width: 44px;
+  min-height: 44px;
   font: inherit;
   border: 0;
   color: inherit;
@@ -189,7 +191,7 @@ button:focus-visible { outline: 3px solid white; outline-offset: 5px }
   .sky { object-position: 71% 45% }
 }
 @media (max-aspect-ratio: 19/20) {
-  :root { --scale: min(1.48vw, .8vh); --top: max(env(safe-area-inset-top), 1.75vh); --end: 4vw; --bottom: max(env(safe-area-inset-bottom), 2.5vh) }
+  :root { --scale: min(1.48vw, .8vh); --course-size: min(6.3vw, 3.22vh); --top: max(env(safe-area-inset-top), 1.75vh); --end: 4vw; --bottom: max(env(safe-area-inset-bottom), 2.5vh) }
   .menu { inset: 0; transform: none; width: auto; pointer-events: none }
   h1 { position: absolute; left: 50%; transform: translateX(-50%); top: max(calc(var(--top) + 6.7vh), 60px); width: calc(var(--scale) * 54) }
   .sky { height: 76%; top: 9%; object-position: 76% 53%; mask-image: linear-gradient(transparent, #000 16%) }
@@ -200,21 +202,25 @@ button:focus-visible { outline: 3px solid white; outline-offset: 5px }
     pointer-events: auto;
     position: absolute;
     left: 50%;
-    top: 71.5%;
+    bottom: calc(var(--bottom) + max(44px, 1.9 * var(--course-size)) + 1.5vh);
     transform: translateX(-50%);
-    width: min(90vw, 49vh);
+    width: min(90vw, max(250px, 49vh));
     margin: 0;
     gap: 1.2vh;
   }
   .start { height: 8.75vh; font-size: min(10.5vw, 5.35vh); --p: clamp(3px, .56vh, 6px) }
   .secondary { height: 6.9vh; font-size: min(6.2vw, 3.12vh); --p: clamp(3px, .42vh, 5px) }
   .twins { gap: 2vw }
-  .courses { right: 50%; transform: translateX(50%); width: max-content; font-size: min(6.3vw, 3.22vh); bottom: var(--bottom); background: none }
-  .course-arrow { width: max(44px, 1.9em); height: max(44px, 1.9em) }
+  .courses { right: 50%; transform: translateX(50%); width: max-content; font-size: var(--course-size); bottom: var(--bottom); background: none }
+  .course-arrow { width: 1.9em; height: 1.9em }
 }
 @media (max-height: 500px) and (min-aspect-ratio: 19/20) {
   :root { --scale: min(1.18vh, .691vw); --top: 3.3vh; --bottom: 2vh }
-  .menu { top: 45% }
+  .menu { top: min(45%, 49% - 22px); width: max(calc(var(--scale) * 63), min(48vw, 226px)) }
+  .wordmark { max-width: calc(var(--scale) * 63); margin-inline: auto }
+  .menu-controls { width: max(82%, min(45vw, 226px)) }
+  .start { font-size: max(20px, calc(var(--scale) * 5.85)) }
+  .secondary { font-size: max(14px, calc(var(--scale) * 3.28)) }
   .tool { width: 37px; font-size: 18px; --p: 2px }
   .tools { gap: 5px }
   .courses { font-size: clamp(16px, 5vh, 23px) }
@@ -247,9 +253,12 @@ button:focus-visible { outline: 3px solid white; outline-offset: 5px }
 .pink { color: #ff8ca2 }
 .reduced *, .reduced *::before, .reduced *::after { transition: none !important; animation: none !important }
 @media (max-aspect-ratio: 19/20) {
-  .best { left: 4vw; bottom: auto; top: var(--top); font-size: clamp(16px, 4.6vw, 26px); height: clamp(37px, 5.1vh, 48px); padding: 0; background: none }
+  .best { left: 4vw; bottom: auto; top: var(--top); font-size: min(4.5vw, 26px); height: clamp(37px, 5.1vh, 48px); padding: 0; background: none }
 }
 @media (max-height: 500px) and (min-aspect-ratio: 19/20) {
   .best { font-size: clamp(16px, 5vh, 23px) }
+}
+@media (min-aspect-ratio: 19/20) and (max-width: 500px) {
+  .best, .courses { font-size: min(16px, 3.5vw); gap: .2em; padding: 0 }
 }
 .pixelated { image-rendering: pixelated }
